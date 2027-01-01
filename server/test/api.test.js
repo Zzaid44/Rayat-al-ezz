@@ -1,3 +1,5 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { requirements } from "../scripts/requirements.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -19,6 +21,7 @@ test("Cleaning service API", async (t) => {
   });
   await Promise.all(Object.values(mongoose.models).map((m) => m.init()));
   let count = 0;
+  const log = [];
   async function call(token, method, path, body, status = 200) {
     const result = await fetch(
       "http://127.0.0.1:" + server.address().port + "/api" + path,
@@ -38,6 +41,12 @@ test("Cleaning service API", async (t) => {
       method + " " + path + " " + data.message,
     );
     count++;
+    log.push([
+      method,
+      path.replace(/[a-f0-9]{24}/gi, ":id"),
+      status,
+      result.status,
+    ]);
     return data;
   }
   const password = randomUUID() + "Aa1!";
@@ -158,4 +167,8 @@ test("Cleaning service API", async (t) => {
   await call(u, "POST", "/auth/logout");
   await call(u, "GET", "/profile", undefined, 401);
   console.log(count, "HTTP checks");
+  mkdirSync("results", { recursive: true });
+  writeFileSync("results/original.json", JSON.stringify(log, null, 2));
+  const tester = await account("Tester");
+  await requirements(t, server, a, tester, password);
 });

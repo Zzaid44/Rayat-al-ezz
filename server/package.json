@@ -14,10 +14,17 @@
   "scripts": {
     "test": "node --test",
     "start": "node index.js",
-    "seed": "node seed.js"
+    "seed": "node seed.js",
+    "coverage": "node --require ./scripts/coverage.cjs --test test/api.test.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-instrument": "^6.0.3",
+    "istanbul-lib-report": "^3.0.1",
+    "istanbul-reports": "^3.2.0"
+  }
 }

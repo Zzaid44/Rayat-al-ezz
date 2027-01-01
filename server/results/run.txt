@@ -1,0 +1,56 @@
+
+> server@1.0.0 coverage
+> node --require ./scripts/coverage.cjs --test test/api.test.js
+
+67 HTTP checks
+▶ Cleaning service API
+  ✔ R1 Register a customer (360.739114ms)
+  ✔ R2 Check the registration password (397.012804ms)
+  ✔ R3 Sign in (328.159446ms)
+  ✔ R4 Edit a profile (70.530771ms)
+  ✔ R5 Send a message (46.415152ms)
+  ✔ R6 Approve feedback (61.327282ms)
+  ✔ R7 Create a category (92.888165ms)
+  ✔ R8 Rename a category (61.842234ms)
+  ✔ R9 Publish a service (92.997103ms)
+  ✔ R10 Edit the description (84.457488ms)
+  ✔ R11 Change the price (92.330746ms)
+  ✔ R12 Set extra service stock (258.711089ms)
+  ✔ R13 Search services (76.494685ms)
+  ✔ R14 View a service (25.705987ms)
+  ✔ R15 Add an extra (247.184798ms)
+  ✔ R16 Update cart quantity (186.176463ms)
+  ✔ R17 Remove a cart item (204.829667ms)
+  ✔ R18 Confirm the cart total (247.368815ms)
+  ✔ R19 Enter the booking address (472.786743ms)
+  ✔ R20 Select a booking date (559.971996ms)
+97 requirement checks
+✔ Cleaning service API (6746.446727ms)
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |     100 |      100 |     100 |     100 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  check.js         |     100 |      100 |     100 |     100 |                   
+ src/controller    |     100 |      100 |     100 |     100 |                   
+  ...controller.js |     100 |      100 |     100 |     100 |                   
+  ...controller.js |     100 |      100 |     100 |     100 |                   
+  ...controller.js |     100 |      100 |     100 |     100 |                   
+ src/middleware    |     100 |      100 |     100 |     100 |                   
+  protect.js       |     100 |      100 |     100 |     100 |                   
+ src/model         |     100 |      100 |     100 |     100 |                   
+  booking.js       |     100 |      100 |     100 |     100 |                   
+  catalog.js       |     100 |      100 |     100 |     100 |                   
+  contact.js       |       0 |        0 |       0 |       0 |                   
+  user.js          |     100 |      100 |     100 |     100 |                   
+ src/router        |     100 |      100 |     100 |     100 |                   
+  api.js           |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7937.733965
